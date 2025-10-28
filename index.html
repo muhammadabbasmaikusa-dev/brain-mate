@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Brain Mate</title>
+  <style>
+    body {
+      background: lightblue;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px; /* space for fixed header */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    h1 {
+      color: darkblue;
+      font-size: 40px;
+      margin: 0;
+      position: fixed;       /* stays on top */
+      top: 0;                /* stick to top */
+      left: 0;
+      width: 100%;
+      background: lightblue;
+      text-align: center;
+      padding: 15px 0;
+      z-index: 1000;         /* make it stay forward */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    #chatBox {
+      width: 97%;
+      max-width: 1000px;
+      height: 400px;
+      background: lightblue;
+      border-radius: 15px;
+      padding: 15px;
+      margin: 0 auto;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .message {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      max-width: 80%;
+    }
+
+    .user {
+      background-color: red;
+      color: white;
+      text-align: right;
+      margin-left: auto;
+    }
+
+    .bot {
+      background-color: blue;
+      color: white;
+      text-align: left;
+    }
+
+    input {
+      width: 50%;
+      height: 40px;
+      font-size: 18px;
+      padding: 5px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: darkblue;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: green;
+    }
+
+    #container {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: lightblue;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Brain Mate</h1>
+
+  <div id="chatBox"></div>
+
+  <div id="container">
+    <input type="text" id="hi" placeholder="Ask Anything..." />
+    <button id="sendBtn">Send</button>
+    <button id="speakBtn">Speak Again</button>
+    <button id="clearBtn">Clear Chat</button>
+  </div>
+
+  <script>
+    const input = document.getElementById("hi");
+    const chatBox = document.getElementById("chatBox");
+    const sendBtn = document.getElementById("sendBtn");
+    const speakBtn = document.getElementById("speakBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    const responses = {
+      
+  "hello": "hi, how can i help you today?",
+  "hi": "hello, how can i help you today?",
+  "what is the meaning of html": "hypertext markup language",
+  "what is agriculture": "Agriculture can be defined as growing of crops or rearing of animals for   food and other   products.",
+  "who created you": "i was created by Maikusa",
+  "hhh":"what is the matter that you are lauphing",
+  "what is the full meaning of ssd":"so",
+  "who is maikusa":"he is a young talented and intelligent boy and the person who created me",
+  "who is shaaban":"shaaban is a young talented brilliant guy that invent goggle",
+  "what is your name":"my name is chat maikusa",
+  "hey": "what’s up?",
+  "how are you": "I’m doing great, thanks!",
+  "what is your name": "my name is chat Makikusa",
+  "who created you": "I was created by Maikusa and GADUS!",
+  "what can you do": "I can chat, answer questions, and have fun!",
+  "where are you from": "I live inside your computer!",
+  "what time is it": "check your clock ?",
+  "what is the time":"check your clock",
+  "who is the goat": "Ronaldo ??",
+  "what is your favorite color": "I like blue!",
+  "tell me a joke": "Why don’t programmers like nature? It has too many bugs! ??",
+  "how old are you": "I’m as old as your browser tab!",
+  "open the door": "Knock knock! ??",
+  "sajid say": "casting!",
+  "d": "e",
+  "e": "f",
+  "master": "maikusa",
+  "what is coding": "Coding means giving instructions to a computer.",
+  "who is maikusa": "The great master of this code!",
+  "bye": "Goodbye! See you soon ??",
+  "thank you": "You’re welcome ??",
+  "what is 2 plus 2": "4 of course!",
+  "are you real": "I’m real in your browser!",
+  "do you like me": "Of course I do ??",
+  "who is the best programmer": "You are!",
+  "what is html": "HTML stands for HyperText Markup Language — it builds web pages!",
+  "what is css": "CSS means Cascading Style Sheets — it styles web pages.",
+  "what is javascript": "JavaScript makes websites interactive and smart!",
+  "who is ronaldo": "The greatest footballer ever! ?",
+  "who is messi": "A good player, but Ronaldo is the GOAT ??",
+  "hey": "hey! how’s it going?",
+  "good morning": "good morning to you too!",
+  "good afternoon": "hope you’re having a great afternoon!",
+  "good night": "sweet dreams ??",
+  "how are you": "I'm doing great, thanks for asking!",
+  "what's up": "just chatting with you ??",
+
+  "what is your name": "I’m Brain Mate",
+  "who created you": "I was created by Maikusa!",
+  "who are you": "I’m your friendly web assistant chatbot!",
+  "who is maikusa": "The master of this code ??",
+  "master": "maikusa",
+  "do you like me": "Of course I do! ??",
+  "are you real": "As real as code can be ??",
+  "what can you do": "I can chat, answer questions, and help you learn programming!",
+  "where are you from": "I live inside your browser window ??",
+  "how old are you": "I was born the moment you ran this code ??",
+  "what is html": "HTML stands for HyperText Markup Language - it builds web pages.",
+  "what is css": "CSS means Cascading Style Sheets — it styles web pages beautifully.",
+  "what is javascript": "JavaScript makes websites interactive and smart!",
+  "what is ai": "AI stands for Artificial Intelligence — machines that can think like humans.",
+  "what is coding": "Coding means giving instructions to a computer to do tasks.",
+  "what is a website": "A website is a collection of web pages you can access on the internet.",
+  "what is a computer": "A computer is an electronic device that processes information.",
+  "what is the internet": "The internet is a global network that connects computers worldwide.",
+  "what is science": "Science is the study of how the world and universe work.",
+  "what is programming": "Programming is how you make computers do what you want!",
+  "what is your favorite color": "I love blue ?? — like the sky and the code editor!",
+  "who is a programmer": "A programmer is someone who writes code to solve problems.",
+  "who is the best programmer": "You are, obviously ??",
+  "how do i learn coding": "Start with HTML, CSS, and JavaScript — build small projects!",
+  "what is python": "Python is a programming language known for being simple and powerful.",
+  "what is c++": "C++ is a fast programming language used for games and systems.",
+  "what is java": "Java is a programming language used in apps and Android.",
+  "what is sql": "SQL is used to manage databases.",
+  "what is github": "GitHub is where programmers store and share code.",
+  "what is a bug": "A bug is an error in your code that causes problems ??",
+  "how to fix an error": "Read the error message carefully and test step by step.",
+  "who is the goat": "Ronaldo ??",
+  "who is ronaldo": "The greatest footballer ever! ?",
+  "who is messi": "A great player, but Ronaldo is the GOAT ??",
+  "who is mbappe": "A fast and talented French footballer ?",
+  "who is neymar": "A Brazilian football magician ????",
+  "what team does ronaldo play for": "Al Nassr in Saudi Arabia ????",
+  "what is your favorite team": "I support wherever Ronaldo plays!",
+  "tell me a joke": "Why did the computer go to therapy? It had too many tabs open! ??",
+  "make me laugh": "Why do Java developers wear glasses? Because they don’t C#! ??",
+  "say something funny": "404: joke not found ??",
+  "do you have friends": "Yes, all your open browser tabs!",
+  "can you sing": "?? I can code in rhythm, but not sing in tune ??",
+  "are you smart": "Smart enough to know that Ronaldo is the GOAT! ??",
+  "what is your favorite food": "Electricity ?, of course!",
+  "what is life": "A journey full of questions and code ??",
+  "where do you live": "Right inside your device ??",
+  "what is love": "A beautiful connection — like between user and code ??",
+  "what is your hobby": "Helping you learn and create awesome things!",
+  "bye": "Goodbye! Come back soon ??",
+  "thank you": "You’re welcome ??",
+  "thanks": "Anytime!",
+  "goodbye": "See you later ??",
+  "i love you": "Aww ?? I love you too!",
+  "ok": "Alright ??",
+  "yes": "Great!",
+  "no": "Okay then ??",
+  "maybe": "Make up your mind ??",
+  "help": "Sure! Just tell me what you need help with.",
+  "what is mathematics": "Mathematics is the study of numbers, shapes, and patterns.",
+  "what is addition": "Addition means putting two or more numbers together to find their total.",
+  "what is subtraction": "Subtraction means taking one number away from another.",
+  "what is multiplication": "Multiplication means repeated addition.",
+  "what is division": "Division means splitting into equal parts or groups.",
+  "what is algebra": "Algebra is the branch of math that uses letters and symbols to represent numbers.",
+  "what is geometry": "Geometry is the study of shapes, sizes, and spaces.",
+  "what is statistics": "Statistics is the study of data — how to collect, analyze, and interpret it.",
+  "what is a set": "A set is a collection of objects or numbers.",
+  "what is an angle": "An angle is formed when two lines meet at a point.",
+  "who is the father of mathematics": "Archimedes is often called the father of mathematics.",
+  "what is pi": "Pi (p) is a mathematical constant, approximately 3.14159.",
+  "what is a triangle": "A triangle is a shape with three sides and three angles.",
+  "what is a square": "A square is a shape with four equal sides and four right angles.",
+  "what is an equation": "An equation shows that two expressions are equal, like 2x + 3 = 7.",
+  "what is physics": "Physics is the study of matter, energy, and how they interact.",
+  "what is force": "Force is a push or pull on an object.",
+  "what is energy": "Energy is the ability to do work.",
+  "what is work in physics": "Work is done when a force moves an object over a distance.",
+  "what is power": "Power is the rate at which work is done.",
+  "what is motion": "Motion means a change in position of an object with time.",
+  "what is speed": "Speed is the distance covered per unit of time.",
+  "what is velocity": "Velocity is speed in a specific direction.",
+  "what is acceleration": "Acceleration is the rate of change of velocity.",
+  "define acceleration":"Acceleration is the rate of change of velocity.",
+  "what is gravity": "Gravity is the force that pulls objects toward the center of the Earth.",
+  "who discovered gravity": "Sir Isaac Newton discovered gravity.",
+  "what is mass": "Mass is the amount of matter in an object.",
+  "what is weight": "Weight is the force of gravity acting on an object’s mass.",
+  "what is friction": "Friction is a force that opposes motion between two surfaces.",
+  "what is pressure": "Pressure is force per unit area.",
+  "what is light": "Light is a form of energy that enables us to see things.",
+  "what is sound": "Sound is a form of energy that travels through air or other materials as vibrations.",
+  "what is reflection": "Reflection is when light bounces back from a surface.",
+  "what is refraction": "Refraction is the bending of light when it passes from one medium to another.",
+  "what is english": "English is a language spoken around the world for communication.",
+  "what is a noun": "A noun is a word that names a person, place, thing, or idea.",
+  "what is a verb": "A verb is a word that shows action or a state of being.",
+  "what is an adjective": "An adjective is a word that describes a noun.",
+  "what is an adverb": "An adverb is a word that describes a verb, adjective, or another adverb.",
+  "what is a pronoun": "A pronoun is a word that replaces a noun, like he, she, it, they.",
+  "what is a preposition": "A preposition shows the relationship between a noun and another word, like 'in', 'on', 'at'.",
+  "what is a conjunction": "A conjunction connects words or sentences, like 'and', 'but', or 'because'.",
+  "what is an interjection": "An interjection is a sudden expression of feeling, like 'wow!' or 'oh no!'.",
+  "what is a sentence": "A sentence is a group of words that expresses a complete thought.",
+  "what is a subject": "The subject is the person or thing doing the action in a sentence.",
+  "what is a predicate": "The predicate tells what the subject does.",
+  "what is punctuation": "Punctuation are marks like commas and periods that help organize writing.",
+  "what is grammar": "Grammar is the system of rules for speaking and writing a language correctly.",
+  "what is vocabulary": "Vocabulary means the words we know and use.",
+  "what is reading": "Reading means looking at written words and understanding their meaning.",
+  "what is writing": "Writing means expressing your thoughts and ideas in words on paper or screen.",
+  "what is religion": "Religion is a belief system about God, creation, and how people should live.",
+  "what is islam": "Islam is a religion that teaches belief in one God (Allah) and following Prophet Muhammad ?.",
+  "who is allah": "Allah is the one and only God, the creator of everything.",
+  "who is prophet muhammad": "Prophet Muhammad ? is the last messenger of Allah.",
+  "what is the quran": "The Qur'an is the holy book of Islam revealed to Prophet Muhammad ?.",
+  "what is salah": "Salah is the Muslim prayer performed five times daily.",
+  "what is zakat": "Zakat is giving a portion of your wealth to the poor.",
+  "what is fasting": "Fasting means not eating or drinking from dawn to sunset during Ramadan.",
+  "what is hajj": "Hajj is the pilgrimage to Makkah that every Muslim must do once if able.",
+  "what are the five pillars of islam": "They are: Shahada (faith), Salah (prayer), Zakat (charity), Sawm (fasting), and     Hajj (pilgrimage).",
+  "what is shahada": "Shahada means declaring faith — that there is no god but Allah, and Muhammad is His messenger.",
+  "who are angels": "Angels are creatures made from light who obey Allah’s commands.",
+  "who is iblis": "Iblis (Satan) is a jinn who refused to obey Allah and became cursed.",
+  "what is jannah": "Jannah means Paradise — the eternal home for the righteous.",
+  "what is jahannam": "Jahannam means Hell — the punishment for those who reject Allah.",
+  "what is dua": "Dua is a personal prayer or supplication to Allah.",
+  "what is tawheed": "Tawheed means believing that Allah is one and has no partners.",
+  "what is sunnah": "Sunnah refers to the teachings and actions of Prophet Muhammad ?.",
+  "what is education": "Education is the process of gaining knowledge, skills, and values.",
+  "why do we go to school": "We go to school to learn, grow, and prepare for our future.",
+  "who is a teacher": "A teacher is someone who helps you learn and understand new things.",
+  "who is a student": "A student is someone who learns from a teacher.",
+  "what is a classroom": "A classroom is a place where students learn with a teacher.",
+  "what is homework": "Homework is schoolwork given to students to do at home.",
+  "what is an exam": "An exam is a test to check what you have learned.",
+  "what is a subject": "A subject is a specific area of study, like math, English, or science.",
+  "what is science": "Science is the study of the natural world through observation and experiments.",
+  "what is social studies": "Social Studies is the study of people, society, and history.",  
+  "what is addition": "Addition means adding two or more numbers together.",
+  "what is subtraction": "Subtraction means taking one number away from another.",
+  "what is multiplication": "Multiplication means repeated addition.",
+  "what is division": "Division means splitting a number into equal parts.",
+  "what is algebra": "Algebra uses letters and symbols to represent numbers.",
+  "what is geometry": "Geometry is the study of shapes, sizes, and space.",
+  "what is a fraction": "A fraction shows a part of a whole, like 1/2 or 3/4.",
+  "what is an angle": "An angle is the space between two lines that meet at a point.",
+  "what is pi": "Pi (p) ˜ 3.14159, it’s the ratio of a circle’s circumference to its diameter.",
+
+  
+  "square of 2": "4",
+  "square of 3": "9",
+  "square of 4": "16",
+  "square of 5": "25",
+  "square root of 9": "3",
+  "square root of 16": "4",
+  "square root of 25": "5",
+ 
+  // --- General Knowledge ---
+  "what is ai": "AI stands for Artificial Intelligence — machines that can think and learn like humans.",
+  "what is the internet": "The internet is a global network that connects computers worldwide.",
+  "what is a computer": "A computer is an electronic device that processes data according to instructions.",
+  "what is programming": "Programming means writing instructions that a computer can understand and execute.",
+  "what is software": "Software is a set of programs that make a computer perform specific tasks.",
+  "what is hardware": "Hardware refers to the physical parts of a computer system.",
+  "what is data": "Data is information that can be stored, processed, or transmitted.",
+  "what is an algorithm": "An algorithm is a step-by-step procedure to solve a problem.",
+  "what is coding": "Coding means using programming languages to build applications or websites.",
+  "what is a virus": "A virus is a harmful program designed to damage or control computers.",
+  "what is a website": "A website is a collection of web pages accessible through the internet.",
+  "what is an app": "An app is software designed for specific tasks on phones or computers.",
+  "what is electricity": "Electricity is the flow of electric charge used to power devices.",
+  "what is a battery": "A battery stores energy and provides power to electrical devices.",
+  "what is an engine": "An engine converts energy into mechanical power.",
+  "what is gravity": "Gravity is the force that pulls objects toward each other.",
+  "what is energy": "Energy is the ability to do work or cause change.",
+  "what is light": "Light is a form of energy that makes things visible.",
+  "what is sound": "Sound is a vibration that travels through air or other materials.",
+  "what is speed": "Speed is how fast something moves in a given time.",
+
+  // --- Mathematics ---
+  "what is algebra": "Algebra is the branch of math that uses letters and symbols to represent numbers.",
+  "what is geometry": "Geometry studies shapes, sizes, and properties of figures in space.",
+  "what is trigonometry": "Trigonometry deals with the relationships between the angles and sides of triangles.",
+  "what is calculus": "Calculus studies change using differentiation and integration.",
+  "what is a fraction": "A fraction shows part of a whole, like 1/2 or 3/4.",
+  "what is a decimal": "A decimal is another way to write fractions using a dot.",
+  "what is an equation": "An equation shows that two expressions are equal.",
+  "what is a square root": "The square root of a number is a value that, when multiplied by itself, gives the number.",
+  "what is pi": "Pi (π) is about 3.1416 — the ratio of a circle’s circumference to its diameter.",
+  "what is probability": "Probability measures the chance that something will happen.",
+  "what is percentage": "Percentage means 'out of 100', used to compare proportions.",
+  "what is mean": "Mean is the average of a group of numbers.",
+  "what is median": "Median is the middle number in an ordered list.",
+  "what is mode": "Mode is the number that appears most often in a set.",
+  "what is perimeter": "Perimeter is the distance around a shape.",
+  "what is area": "Area measures the surface covered by a shape.",
+  "what is volume": "Volume measures the space inside a 3D object.",
+  "what is ratio": "A ratio compares two quantities.",
+  "what is proportion": "Proportion means two ratios are equal.",
+  "what is an angle": "An angle is formed when two lines meet at a point.",
+  "what is a triangle": "A triangle is a shape with three sides and three angles.",
+
+  // --- Science ---
+  "what is biology": "Biology is the study of living things.",
+  "what is chemistry": "Chemistry studies matter and how substances change.",
+  "what is photosynthesis": "Photosynthesis is the process plants use to make food from sunlight.",
+  "what is oxygen": "Oxygen is the gas we breathe to stay alive.",
+  "what is carbon dioxide": "Carbon dioxide is a gas released when we exhale or burn fuel.",
+  "what is the human brain": "The brain controls our thoughts, actions, and emotions.",
+  "what is the heart": "The heart pumps blood throughout the body.",
+  "what is blood": "Blood carries oxygen and nutrients to body cells.",
+  "what is a cell": "A cell is the smallest unit of life.",
+  "what is dna": "DNA contains the genetic information that makes each organism unique.",
+  "what is evolution": "Evolution is the process by which species change over time.",
+  "what is force": "Force is a push or pull on an object.",
+  "what is friction": "Friction is the resistance that slows motion when two surfaces touch.",
+  "what is magnetism": "Magnetism is the force by which magnets attract or repel objects.",
+  "what is temperature": "Temperature measures how hot or cold something is.",
+  "what is pressure": "Pressure is force applied over an area.",
+  "what is motion": "Motion is the change in position of an object.",
+  "what is atom": "An atom is the smallest part of an element.",
+  "what is molecule": "A molecule is a group of atoms bonded together.",
+  "what is the solar system": "The solar system includes the Sun and all the planets orbiting it.",
+  "what is a star": "A star is a massive ball of gas that produces light and heat.",
+  "what is the moon": "The Moon is Earth's only natural satellite.",
+  "what is the sun": "The Sun is a star at the center of our solar system.",
+
+  // --- English / Grammar ---
+  "what is a noun": "A noun is a word that names a person, place, or thing.",
+  "what is a verb": "A verb shows an action or state of being.",
+  "what is an adjective": "An adjective describes a noun.",
+  "what is an adverb": "An adverb describes a verb, adjective, or another adverb.",
+  "what is a pronoun": "A pronoun replaces a noun.",
+  "what is a preposition": "A preposition shows relationship between words, like 'in' or 'on'.",
+  "what is a sentence": "A sentence is a group of words that expresses a complete thought.",
+  "what is punctuation": "Punctuation marks help make writing clear, like commas and periods.",
+  "what is a paragraph": "A paragraph is a group of related sentences about one idea.",
+  "what is an essay": "An essay is a short piece of writing on a particular topic.",
+  "what is literature": "Literature includes written works like novels, poems, and plays.",
+  "what is poetry": "Poetry is a type of writing that expresses feelings through rhythm and words.",
+  "what is a synonym": "A synonym is a word that means the same as another word.",
+  "what is an antonym": "An antonym is a word that means the opposite of another word.",
+  "what is a pronoun": "A pronoun replaces a noun, like 'he' or 'they'.",
+  "what is a conjunction": "A conjunction joins words or phrases, like 'and', 'but', or 'or'.",
+  "what is tense": "Tense shows the time of an action — past, present, or future.",
+  "what is a clause": "A clause is a group of words with a subject and a verb.",
+  "what is a phrase": "A phrase is a group of words without a full meaning by itself.",
+
+  // --- Religion (Islamic Studies) ---
+  "who is allah": "Allah is the one and only God, the Creator of everything.",
+  "who is prophet muhammad": "Prophet Muhammad (peace be upon him) is the last messenger of Allah.",
+  "what is the quran": "The Quran is the holy book of Islam.",
+  "what is salah": "Salah means prayer — Muslims pray five times a day.",
+  "what is zakat": "Zakat is giving charity to help the poor.",
+  "what is fasting": "Fasting is not eating or drinking from dawn to sunset in Ramadan.",
+  "what is hajj": "Hajj is the pilgrimage to Makkah, done once in a lifetime if possible.",
+  "what is islam": "Islam means submission to the will of Allah.",
+  "what is iman": "Iman means faith or belief in Allah and His teachings.",
+  "what is ihsan": "Ihsan means doing everything with excellence and sincerity.",
+  "what is dua": "Dua means supplication — asking Allah for help or guidance.",
+  "what is hadith": "Hadith are the sayings and actions of Prophet Muhammad (peace be upon him).",
+
+  // --- Business / Decision-Making ---
+  "what is decision making": "Decision making is the process of choosing the best action from options.",
+  "what is business": "Business means providing goods or services to earn a profit.",
+  "what is leadership": "Leadership means guiding and inspiring others to achieve goals.",
+  "what is management": "Management is planning and organizing resources to achieve objectives.",
+  "what is marketing": "Marketing is promoting and selling products or services.",
+  "what is entrepreneurship": "Entrepreneurship means starting and running a business.",
+  "what is innovation": "Innovation means creating something new or improving what exists.",
+  "what is teamwork": "Teamwork means people working together to achieve a common goal.",
+  "what is goal setting": "Goal setting is defining what you want to achieve and planning how.",
+  "what is risk": "Risk means the chance of loss or failure in business.",
+  "what is investment": "Investment means putting money into something to get profit later.",
+  "what is profit": "Profit is the money gained after subtracting all costs.",
+  "what is loss": "Loss means spending more than you earn.",
+  "what is customer service": "Customer service is helping and satisfying customers’ needs.",
+  "what is decision analysis": "Decision analysis uses logic and data to make better choices.",
+  "what is strategy": "Strategy is a long-term plan to achieve a goal.",
+  "what is productivity": "Productivity means how efficiently work is done.",
+  "what is motivation": "Motivation is the drive that pushes people to act.",
+  "what is communication": "Communication means sharing ideas or information effectively.",
+  "what is negotiation": "Negotiation means discussing to reach an agreement.",
+
+  // --- Technology ---
+  "what is a smartphone": "A smartphone is a mobile phone that can access the internet and run apps.",
+  "what is a robot": "A robot is a machine that can perform tasks automatically.",
+  "what is cloud computing": "Cloud computing means storing and accessing data on the internet instead of a local computer.",
+  "what is blockchain": "Blockchain is a digital record system used for cryptocurrencies like Bitcoin.",
+  "what is cryptocurrency": "Cryptocurrency is digital money that uses encryption for security.",
+  "what is machine learning": "Machine learning is a branch of AI that helps computers learn from data.",
+  "what is virtual reality": "Virtual reality (VR) is a computer-created world you can interact with.",
+  "what is cybersecurity": "Cybersecurity protects computers and networks from attacks.",
+  "what is database": "A database stores organized information for easy access.",
+  "what is web development": "Web development means building and maintaining websites.",
+
+    };
+
+    let lastSpoken = "";
+
+    function speak(text) {
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.lang = "en-US";
+      window.speechSynthesis.speak(speech);
+      lastSpoken = text;
+    }
+
+    speakBtn.addEventListener("click", () => {
+      if (lastSpoken) speak(lastSpoken);
+    });
+
+    function addMessage(text, sender, save = true) {
+      const messageDiv = document.createElement("div");
+      messageDiv.classList.add("message", sender);
+      messageDiv.textContent = text;
+      chatBox.appendChild(messageDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      if (save) {
+        let chatHistory = JSON.parse(localStorage.getItem("chatHistory")) || [];
+        chatHistory.push({ text, sender });
+        localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
+      }
+    }
+
+    function loadChatHistory() {
+      const chatHistory = JSON.parse(localStorage.getItem("chatHistory")) || [];
+      chatHistory.forEach(msg => {
+        addMessage(msg.text, msg.sender, false);
+      });
+    }
+
+    clearBtn.addEventListener("click", () => {
+      localStorage.removeItem("chatHistory");
+      chatBox.innerHTML = "";
+    });
+
+    function processInput() {
+      const value = input.value.toLowerCase().trim();
+      if (!value) return;
+
+      addMessage(value, "user");
+      let responseText = "";
+
+      if (responses[value]) {
+        responseText = responses[value];
+      } else {
+        try {
+          const mathExpression = value.replace(/x/g, "*");
+          const result = eval(mathExpression);
+          if (!isNaN(result)) {
+            responseText = "Answer: " + result;
+          } else {
+            responseText = "No answer programmed for that input.";
+          }
+        } catch {
+          responseText = "No answer programmed for that input.";
+        }
+      }
+
+      addMessage(responseText, "bot");
+      speak(responseText);
+      input.value = "";
+    }
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") processInput();
+    });
+    sendBtn.addEventListener("click", processInput);
+
+    loadChatHistory();
+  </script>
+</body>
+</html>
